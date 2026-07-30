@@ -157,10 +157,12 @@ const columns: TableColumn<UserRow>[] = [
         variant="subtle"
         :title="error?.statusMessage ?? 'No se pudo consultar el backend'"
       />
-      <UCard v-else id="tour-usuarios-table" class="shrink-0" :ui="{ body: '!p-0' }">
+      <UCard v-else class="shrink-0" :ui="{ body: '!p-0' }">
         <UTable :data="users?.data ?? []" :columns="columns" :loading="status === 'pending'">
           <template #avatar-cell="{ row }">
-            <UAvatar :alt="row.original.name" size="sm" />
+            <div :id="row.index === 0 ? 'tour-usuarios-table' : undefined">
+              <UAvatar :alt="row.original.name" size="sm" />
+            </div>
           </template>
 
           <template #actions-cell="{ row }">

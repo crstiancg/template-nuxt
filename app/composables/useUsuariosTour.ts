@@ -24,7 +24,7 @@ function _useUsuariosTour() {
       target: '#tour-usuarios-table',
       title: 'Lista de usuarios',
       body: 'Cada fila muestra el usuario y los roles que tiene asignados.',
-      side: 'top'
+      side: 'right'
     },
     {
       target: '#tour-usuarios-actions',
